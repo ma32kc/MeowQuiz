@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CatAvatar from '@/components/CatAvatar.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useInitials } from '@/composables/useInitials';
 import type { User } from '@/types';
@@ -15,13 +16,14 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { getInitials } = useInitials();
 
-// Compute whether we should show the avatar image
-const showAvatar = computed(() => props.user.avatar && props.user.avatar !== '');
+const isCatAvatar = computed(() => /^cat-\d+$/.test(props.user.avatar ?? ''));
+const isImageAvatar = computed(() => !!props.user.avatar && /^https?:\/\//.test(props.user.avatar));
 </script>
 
 <template>
-    <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
-        <AvatarImage v-if="showAvatar" :src="user.avatar" :alt="user.name" />
+    <CatAvatar v-if="isCatAvatar" :avatar="user.avatar" :size="32" />
+    <Avatar v-else class="h-8 w-8 overflow-hidden rounded-lg">
+        <AvatarImage v-if="isImageAvatar" :src="user.avatar" :alt="user.name" referrerpolicy="no-referrer" />
         <AvatarFallback class="rounded-lg text-black dark:text-white">
             {{ getInitials(user.name) }}
         </AvatarFallback>

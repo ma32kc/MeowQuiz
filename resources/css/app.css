@@ -15,8 +15,8 @@ html {
         --card-foreground: 0 0% 3.9%;
         --popover: 0 0% 100%;
         --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
+        --primary: 24 95% 53%;
+        --primary-foreground: 0 0% 100%;
         --secondary: 0 0% 92.1%;
         --secondary-foreground: 0 0% 9%;
         --muted: 0 0% 96.1%;
@@ -27,13 +27,13 @@ html {
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 92.8%;
         --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
+        --ring: 24 95% 53%;
         --chart-1: 12 76% 61%;
         --chart-2: 173 58% 39%;
         --chart-3: 197 37% 24%;
         --chart-4: 43 74% 66%;
         --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
+        --radius: 0.85rem;
         --sidebar-background: 0 0% 98%;
         --sidebar-foreground: 240 5.3% 26.1%;
         --sidebar-primary: 0 0% 10%;
@@ -51,8 +51,8 @@ html {
         --card-foreground: 0 0% 98%;
         --popover: 0 0% 3.9%;
         --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
+        --primary: 24 95% 53%;
+        --primary-foreground: 0 0% 100%;
         --secondary: 0 0% 14.9%;
         --secondary-foreground: 0 0% 98%;
         --muted: 0 0% 6.9%;
@@ -63,7 +63,7 @@ html {
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 14.9%;
         --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
+        --ring: 24 95% 53%;
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
@@ -87,5 +87,113 @@ html {
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+/* --- MeowQuiz brand styling --- */
+.font-display {
+    font-family: 'Fredoka', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Subtle paw-print pattern for playful backgrounds */
+.paw-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23fb923c' fill-opacity='0.09'%3E%3Cellipse cx='30' cy='42' rx='7' ry='9'/%3E%3Cellipse cx='18' cy='28' rx='3.5' ry='5'/%3E%3Cellipse cx='30' cy='24' rx='3.5' ry='5'/%3E%3Cellipse cx='42' cy='28' rx='3.5' ry='5'/%3E%3Cellipse cx='90' cy='96' rx='7' ry='9'/%3E%3Cellipse cx='78' cy='82' rx='3.5' ry='5'/%3E%3Cellipse cx='90' cy='78' rx='3.5' ry='5'/%3E%3Cellipse cx='102' cy='82' rx='3.5' ry='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Chunky playful shadow used on cards and buttons */
+.shadow-chunky {
+    box-shadow: 0 6px 0 0 rgba(234, 88, 12, 0.25);
+}
+.shadow-chunky-dark {
+    box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-floaty {
+    animation: floaty 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+.animate-wiggle {
+    animation: wiggle 1.2s ease-in-out infinite;
+}
+
+/* Entrance: fade + slide up */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+    opacity: 0;
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Entrance: simple fade */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.animate-fade-in {
+    opacity: 0;
+    animation: fade-in 0.8s ease forwards;
+}
+
+/* Pop-in with a little overshoot */
+@keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.85); }
+    70% { transform: scale(1.03); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop-in {
+    opacity: 0;
+    animation: pop-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Shake, e.g. for a wrong answer */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+.animate-shake {
+    animation: shake 0.45s ease-in-out;
+}
+
+/* Soft pulse for highlights */
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.animate-pulse-soft {
+    animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Staggering helpers for lists/heroes */
+.delay-75 { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .animate-floaty,
+    .animate-wiggle,
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-pop-in,
+    .animate-shake,
+    .animate-pulse-soft {
+        animation: none !important;
+        opacity: 1 !important;
     }
 }

@@ -12,7 +12,7 @@ const className = computed(() => props.class);
 </script>
 
 <template>
-    <SidebarInset v-if="props.variant === 'sidebar'" :class="className">
+    <SidebarInset v-if="props.variant === 'sidebar'" :class="['paw-bg bg-gradient-to-br from-amber-50 via-orange-50/60 to-rose-50/40 dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950', className]">
         <slot />
     </SidebarInset>
     <main v-else class="mx-auto flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl" :class="className">

@@ -2,6 +2,7 @@
 import CatAvatar from '@/components/CatAvatar.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { useEchoPublic } from '@laravel/echo-vue';
+import QRCode from 'qrcode';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 interface Option { id: number; text: string; image_path: string | null; is_correct: boolean }
@@ -110,6 +111,11 @@ const statusLabel = computed(() => {
 
 const catTitle = (rank: number) => (rank === 1 ? '👑 Кот-босс' : rank <= 3 ? '🐾 Мурлыка' : '🐱 Котёнок');
 
+const qrDataUrl = ref<string | null>(null);
+QRCode.toDataURL(props.joinUrl, { width: 480, margin: 1, color: { dark: '#171717', light: '#ffffff' } })
+    .then((url) => (qrDataUrl.value = url))
+    .catch(() => (qrDataUrl.value = null));
+
 const optionColors = ['bg-red-500', 'bg-blue-500', 'bg-amber-500', 'bg-green-500', 'bg-purple-500', 'bg-pink-500'];
 const optionShapes = ['▲', '◆', '●', '■', '★', '⬟'];
 </script>
@@ -121,14 +127,14 @@ const optionShapes = ['▲', '◆', '●', '■', '★', '⬟'];
         <div class="mx-auto max-w-5xl">
             <!-- TOP BAR -->
             <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-                <div class="flex items-center gap-3">
+                <div class="flex min-w-0 items-center gap-3">
                     <span class="text-2xl">🎬</span>
-                    <div>
-                        <div class="font-semibold leading-tight">{{ quiz.title }}</div>
+                    <div class="min-w-0">
+                        <div class="truncate font-semibold leading-tight">{{ quiz.title }}</div>
                         <div class="text-xs text-neutral-400">{{ statusLabel }}</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <div class="rounded-lg bg-white/10 px-3 py-1.5 text-sm">
                         Код <span class="font-mono text-base font-bold text-orange-400">{{ session.code }}</span>
                     </div>
@@ -156,9 +162,14 @@ const optionShapes = ['▲', '◆', '●', '■', '★', '⬟'];
                     <p class="mt-6 text-neutral-400">Код комнаты</p>
                     <div class="font-display my-2 text-6xl font-bold tracking-widest text-orange-400 sm:text-8xl">{{ session.code }}</div>
                     <p class="break-all text-sm text-neutral-500">Зайдите на <span class="font-mono">{{ joinUrl }}</span></p>
+
+                    <div v-if="qrDataUrl" class="animate-pop-in mt-6 flex flex-col items-center gap-2">
+                        <img :src="qrDataUrl" alt="QR-код для входа в игру" class="h-44 w-44 rounded-2xl border-4 border-white bg-white shadow-lg sm:h-52 sm:w-52" />
+                        <p class="text-xs text-neutral-500">Или наведите камеру на QR-код 📱</p>
+                    </div>
                 </div>
 
-                <div class="mt-8 flex items-center justify-between">
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-lg font-semibold">Игроки: {{ players.length }}</h2>
                     <button
                         @click="post('host.start')"
@@ -179,9 +190,9 @@ const optionShapes = ['▲', '◆', '●', '■', '★', '⬟'];
 
             <!-- QUESTION -->
             <template v-else-if="phase === 'question' && currentQuestion">
-                <div class="flex items-center justify-between text-neutral-400">
+                <div class="flex items-center justify-between gap-2 text-sm text-neutral-400 sm:text-base">
                     <span>Вопрос {{ currentIndex + 1 }} / {{ total }}</span>
-                    <span class="text-3xl font-black text-orange-400">{{ remaining }}</span>
+                    <span class="text-2xl font-black text-orange-400 sm:text-3xl">{{ remaining }}</span>
                     <span>Ответили: {{ answered }} / {{ players.length }}</span>
                 </div>
                 <h2 class="mt-6 text-center text-2xl font-bold sm:text-3xl">{{ currentQuestion.text }}</h2>

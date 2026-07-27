@@ -7,15 +7,20 @@ import { computed } from 'vue';
 const props = defineProps<{ code?: string | null }>();
 
 const page = usePage();
-const isAuthed = computed(() => !!(page.props.auth as { user?: unknown } | undefined)?.user);
+const authUser = computed(() => (page.props.auth as { user?: { name?: string; avatar?: string | null } } | undefined)?.user ?? null);
+const isAuthed = computed(() => !!authUser.value);
 const backHref = computed(() => (isAuthed.value ? route('dashboard') : route('home')));
 
 const catAvatars = ['cat-1', 'cat-2', 'cat-3', 'cat-4', 'cat-5', 'cat-6', 'cat-7', 'cat-8'];
 
+// For logged-in users prefill their profile name and cat avatar so they
+// don't have to pick them on every join.
+const userCatAvatar = authUser.value?.avatar && catAvatars.includes(authUser.value.avatar) ? authUser.value.avatar : null;
+
 const form = useForm({
     code: props.code ?? '',
-    nickname: '',
-    avatar: catAvatars[Math.floor(Math.random() * catAvatars.length)],
+    nickname: authUser.value?.name ?? '',
+    avatar: userCatAvatar ?? catAvatars[Math.floor(Math.random() * catAvatars.length)],
 });
 
 const submit = () => {

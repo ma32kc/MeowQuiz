@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $categories = ['Общее', 'Наука', 'История', 'Кино', 'Спорт', 'Всё о котах'];
+        $categories = ['Общее', 'Наука', 'История', 'Кино', 'Спорт', 'Всё о котах', 'Аниме'];
         foreach ($categories as $name) {
             Category::firstOrCreate(
                 ['slug' => Str::slug($name)],
@@ -45,6 +45,9 @@ class DatabaseSeeder extends Seeder
         foreach ($this->quizzes() as $quiz) {
             $this->seedQuiz($organizer, $quiz);
         }
+
+        $this->call(AnimeQuizSeeder::class);
+        $this->call(SchoolQuizzesSeeder::class);
     }
 
     private function quizzes(): array

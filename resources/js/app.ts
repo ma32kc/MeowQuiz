@@ -8,8 +8,15 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import { initializeTheme } from './composables/useAppearance';
 import { configureEcho } from '@laravel/echo-vue';
 
+// Reverb is reverse-proxied on the same origin (/app), so follow the page URL.
 configureEcho({
     broadcaster: 'reverb',
+    key: import.meta.env.VITE_REVERB_APP_KEY,
+    wsHost: window.location.hostname,
+    wsPort: window.location.port ? Number(window.location.port) : window.location.protocol === 'https:' ? 443 : 80,
+    wssPort: window.location.port ? Number(window.location.port) : 443,
+    forceTLS: window.location.protocol === 'https:',
+    enabledTransports: ['ws', 'wss'],
 });
 
 // Extend ImportMeta interface for Vite...

@@ -427,7 +427,7 @@ const submit = () => {
                                 </span>
                                 <input
                                     v-model="o.text"
-                                    class="flex-1 rounded-lg border border-input bg-background px-3 py-2 shadow-sm outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/40"
+                                    class="min-w-0 flex-1 rounded-lg border border-input bg-background px-3 py-2 shadow-sm outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/40"
                                     :placeholder="`Вариант ${optionLetter(oi)}`"
                                     @keydown.enter.prevent="addOptionOnEnter(activeQuestion, oi)"
                                 />

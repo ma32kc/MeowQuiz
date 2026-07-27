@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Квиз-платформа — макет экранов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --orange-soft: #ffedd5;
+    --rose: #fda4af;
+    --amber: #fde68a;
+    --ink: #171717;
+    --muted: #737373;
+    --line: #e5e5e5;
+    --card: #ffffff;
+    --bg: #fff7ed;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(249,115,22,.18), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(251,113,133,.15), transparent 35%),
+      linear-gradient(160deg, #fff7ed, #ffe4e6 50%, #fef3c7);
+    min-height: 100vh;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(255,247,237,.85);
+    border-bottom: 1px solid rgba(249,115,22,.15);
+    padding: 12px 20px;
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px;
+  }
+  .logo {
+    width: 36px; height: 36px; border-radius: 12px; background: var(--orange);
+    display: grid; place-items: center; color: white; font-size: 18px;
+    box-shadow: 0 4px 0 #c2410c;
+  }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav a {
+    text-decoration: none; color: var(--muted); font-weight: 700; font-size: 13px;
+    padding: 6px 12px; border-radius: 999px; background: white; border: 1px solid var(--line);
+  }
+  .nav a:hover, .nav a.active { color: white; background: var(--orange); border-color: var(--orange); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 80px; }
+  .hero-doc {
+    margin-bottom: 28px;
+    padding: 28px;
+    border-radius: 28px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(249,115,22,.15);
+    box-shadow: 0 10px 40px rgba(249,115,22,.08);
+  }
+  .hero-doc h1 { margin: 0 0 8px; font-size: 34px; font-weight: 900; }
+  .hero-doc p { margin: 0; color: var(--muted); max-width: 720px; line-height: 1.5; }
+  .flow {
+    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .chip {
+    background: var(--orange-soft); color: var(--orange-dark); font-weight: 800;
+    font-size: 12px; padding: 6px 10px; border-radius: 999px;
+  }
+  .arrow { color: var(--orange); font-weight: 900; }
+  .section { margin-top: 48px; scroll-margin-top: 80px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .section-head h2 { margin: 0; font-size: 22px; font-weight: 900; }
+  .section-head span { color: var(--muted); font-size: 13px; font-weight: 700; }
+  .frame-row { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .frame-row.wide { grid-template-columns: 1fr; }
+  .frame {
+    background: #111;
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.18);
+  }
+  .frame-chrome {
+    display: flex; align-items: center; gap: 6px; padding: 4px 8px 10px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .frame-url {
+    margin-left: 8px; flex: 1; background: #2a2a2a; color: #aaa;
+    border-radius: 8px; padding: 4px 10px; font-size: 11px; font-family: ui-monospace, monospace;
+  }
+  .screen {
+    background: var(--bg);
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 520px;
+    position: relative;
+  }
+  .screen.dark { background: #0a0a0a; color: #fafafa; }
+  .paw {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(249,115,22,.12) 0 18%, transparent 19%),
+      radial-gradient(circle at 80% 70%, rgba(251,113,133,.1) 0 16%, transparent 17%);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--orange); color: white; border: 0; border-radius: 14px;
+    padding: 12px 18px; font-weight: 800; font-size: 14px; cursor: pointer;
+    box-shadow: 0 4px 0 #c2410c; text-decoration: none;
+  }
+  .btn:hover { background: var(--orange-dark); }
+  .btn.ghost {
+    background: white; color: var(--ink); border: 2px solid #e5e5e5; box-shadow: none;
+  }
+  .btn.dark-ghost {
+    background: rgba(255,255,255,.08); color: white; border: 1px solid rgba(255,255,255,.15); box-shadow: none;
+  }
+  .btn.sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; box-shadow: 0 2px 0 #c2410c; }
+  .btn.vk { background: #0077ff; box-shadow: 0 4px 0 #0055bb; }
+  .input, .select {
+    width: 100%; border: 2px solid #e5e5e5; border-radius: 14px; padding: 12px 14px;
+    font: inherit; background: white; outline: none;
+  }
+  .input:focus { border-color: var(--orange); }
+  .label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .field { margin-bottom: 14px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .avatar.lg { width: 72px; height: 72px; font-size: 36px; }
+  .avatar.sm { width: 28px; height: 28px; font-size: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ffedd5; color: #c2410c; font-weight: 800; font-size: 12px;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .card {
+    background: rgba(255,255,255,.85); border: 1px solid rgba(249,115,22,.12);
+    border-radius: 18px; padding: 16px;
+  }
+  .stat { text-align: center; padding: 14px; border-radius: 16px; background: white; border: 1px solid #f5f5f5; }
+  .stat b { display: block; font-size: 24px; font-weight: 900; color: var(--orange); }
+  .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .opt {
+    border-radius: 16px; padding: 14px 16px; font-weight: 800; color: white;
+    display: flex; align-items: center; gap: 10px; min-height: 56px;
+  }
+  .opt.a { background: #ef4444; }
+  .opt.b { background: #3b82f6; }
+  .opt.c { background: #eab308; color: #171717; }
+  .opt.d { background: #22c55e; }
+  .opt.correct { outline: 3px solid #86efac; }
+  .sidebar {
+    width: 220px; background: #fafafa; border-right: 1px solid #eee; padding: 16px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .sidebar .item {
+    padding: 10px 12px; border-radius: 12px; font-weight: 800; font-size: 13px; color: #525252;
+  }
+  .sidebar .item.active { background: #ffedd5; color: #c2410c; }
+  .layout { display: flex; min-height: 520px; }
+  .main { flex: 1; padding: 20px; background: #fff; }
+  .top-dark {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #171717; color: white; flex-wrap: wrap;
+  }
+  .code-huge {
+    font-size: 64px; font-weight: 900; letter-spacing: .18em; color: #fb923c; text-align: center;
+  }
+  .lb-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+    border-radius: 14px; background: rgba(255,255,255,.06); margin-bottom: 8px;
+  }
+  .lb-row.me { outline: 2px solid var(--orange); background: rgba(249,115,22,.15); }
+  .progress { height: 6px; background: #333; border-radius: 999px; overflow: hidden; }
+  .progress > i { display: block; height: 100%; background: var(--orange); width: 40%; }
+  .mobile .screen { max-width: 390px; margin: 0 auto; min-height: 700px; }
+  .note {
+    margin-top: 10px; font-size: 12px; color: var(--muted); font-weight: 700;
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tab {
+    padding: 8px 12px; border-radius: 10px; background: #f5f5f5; font-weight: 800; font-size: 12px;
+  }
+  .tab.active { background: var(--orange); color: white; }
+  .switch {
+    width: 42px; height: 24px; border-radius: 999px; background: var(--orange); position: relative;
+  }
+  .switch::after {
+    content: ''; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px;
+    border-radius: 50%; background: white;
+  }
+  .slider {
+    height: 8px; border-radius: 999px; background: #e5e5e5; position: relative; margin-top: 10px;
+  }
+  .slider::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 55%;
+    background: var(--orange); border-radius: 999px;
+  }
+  .slider::after {
+    content: ''; position: absolute; left: 52%; top: -6px; width: 20px; height: 20px;
+    border-radius: 50%; background: white; border: 3px solid var(--orange);
+  }
+  @media (max-width: 720px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+    .code-huge { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">🐱</div> Квиз-платформа — макет экранов</div>
+    <nav class="nav">
+      <a href="#welcome">Welcome</a>
+      <a href="#auth">Auth</a>
+      <a href="#dashboard">Кабинет</a>
+      <a href="#quizzes">Квизы</a>
+      <a href="#editor">Редактор</a>
+      <a href="#host">Хост</a>
+      <a href="#join">Join</a>
+      <a href="#play">Игрок</a>
+      <a href="#settings">Настройки</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <section class="hero-doc">
+      <h1>Карта экранов MVP</h1>
+      <p>
+        Интерактивный макет веб-приложения для проведения квизов в реальном времени.
+        Оранжевый акцент, «кошачья» тематика, роли организатора и участника.
+        Открой страницу, сделай скриншоты фреймов и перенеси в Figma / Miro.
+      </p>
+      <div class="flow">
+        <span class="chip">Welcome</span><span class="arrow">→</span>
+        <span class="chip">Вход / Регистрация</span><span class="arrow">→</span>
+        <span class="chip">Кабинет</span><span class="arrow">→</span>
+        <span class="chip">Редактор квиза</span><span class="arrow">→</span>
+        <span class="chip">Лобби</span><span class="arrow">→</span>
+        <span class="chip">Игра</span><span class="arrow">→</span>
+        <span class="chip">Лидерборд</span>
+      </div>
+    </section>
+
+    <!-- 1. WELCOME -->
+    <section class="section" id="welcome">
+      <div class="section-head">
+        <h2>1. Приветственная страница</h2>
+        <span>/</span>
+      </div>
+      <div class="frame-row wide">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">localhost:8090/</div>
+          </div>
+          <div class="screen paw" style="padding:28px; min-height:560px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:900;"><span class="logo" style="width:32px;height:32px;font-size:16px;">🐱</span> КотоКвиз</div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn ghost sm">Войти</button>
+                <button class="btn sm">Регистрация</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;">
+              <div>
+                <span class="badge">🐱 Живые квизы в реальном времени</span>
+                <h3 style="font-size:42px;line-height:1.05;margin:14px 0 10px;font-weight:900;">
+                  Создай квиз<br>и стань <span style="color:var(--orange);">Котом-боссом</span>
+                </h3>
+                <p style="color:#404040;margin:0 0 18px;max-width:420px;">Запускай викторины, подключай друзей по коду комнаты и смотри лидерборд вживую.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn">Начать →</button>
+                  <button class="btn ghost">Присоединиться</button>
+                </div>
+              </div>
+              <div class="card" style="box-shadow:0 12px 40px rgba(249,115,22,.15);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="badge"><span style="width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block;"></span> Демо</span>
+                  <strong style="color:var(--orange);">12с</strong>
+                </div>
+                <div style="height:8px;background:#fee2e2;border-radius:999px;margin-bottom:14px;"><div style="width:70%;height:100%;background:var(--orange);border-radius:999px;"></div></div>
+                <div style="font-weight:900;font-size:18px;margin-bottom:14px;">Сколько часов в сутки спит кот?</div>
+                <div style="display:grid;gap:8px;">
+                  <div class="opt a">A · 4–6 часов</div>
+                  <div class="opt b">B · 12–16 часов</div>
+                  <div class="opt c">C · 20–22 часа</div>
+                  <div class="opt d">D · 8 часов</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;">
+              <div class="card"><div class="avatar" style="background:#FDE68A;margin-bottom:8px;">1</div><b>Создай квиз</b><div style="color:var(--muted);font-size:12px;margin-top:4px;">Вопросы, время, баллы</div></div>
+              <div class="card"><div class="avatar" style="background:#FBCFE8;margin-bottom:8px;">2</div><b>Запусти игру</b><div style="color:var(--muted);font-size:12px;margin-top:4px;">Код комнаты для друзей</div></div>
+              <div class="card"><div class="avatar" style="background:#BFDBFE;margin-bottom:8px;">3</div><b>Смотри рейтинг</b><div style="color:var(--muted);font-size:12px;margin-top:4px;">Лидерборд в реальном времени</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUTH -->
+    <section class="section" id="auth">
+      <div class="section-head">
+        <h2>2. Регистрация и вход</h2>
+        <span>/register · /login</span>
+      </div>
+      <div class="frame-row">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/register</div>
+          </div>
+          <div class="screen paw" style="display:grid;place-items:center;padding:24px;">
+            <div class="card" style="width:100%;max-width:380px;">
+              <div style="text-align:center;margin-bottom:16px;">
+                <div class="logo" style="margin:0 auto 8px;">🐱</div>
+                <b style="font-size:20px;">Регистрация</b>
+                <div style="color:var(--muted);font-size:13px;">Создай аккаунт участника или организатора</div>
+              </div>
+              <div class="field"><label class="label">Имя</label><input class="input" value="Демо Организатор" /></div>
+              <div class="field"><label class="label">Email</label><input class="input" value="organizer@example.com" /></div>
+              <div class="field"><label class="label">Роль</label>
+                <select class="select"><option>Организатор</option><option>Участник</option></select>
+              </div>
+              <div class="field"><label class="label">Пароль</label><input class="input" type="password" value="password" /></div>
+              <button class="btn" style="width:100%;">Зарегистрироваться</button>
+              <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;">
+                <div style="flex:1;height:1px;background:#e5e5e5;"></div>или<div style="flex:1;height:1px;background:#e5e5e5;"></div>
+              </div>
+              <button class="btn vk" style="width:100%;">Войти через VK</button>
+            </div>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/login</div>
+          </div>
+          <div class="screen paw" style="display:grid;place-items:center;padding:24px;">
+            <div class="card" style="width:100%;max-width:380px;">
+              <div style="text-align:center;margin-bottom:16px;">
+                <div class="logo" style="margin:0 auto 8px;">🐱</div>
+                <b style="font-size:20px;">Вход</b>
+                <div style="color:var(--muted);font-size:13px;">С возвращением!</div>
+              </div>
+              <div class="field"><label class="label">Email</label><input class="input" value="organizer@example.com" /></div>
+              <div class="field"><label class="label">Пароль</label><input class="input" type="password" value="password" /></div>
+              <button class="btn" style="width:100%;">Войти</button>
+              <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;">
+                <div style="flex:1;height:1px;background:#e5e5e5;"></div>или<div style="flex:1;height:1px;background:#e5e5e5;"></div>
+              </div>
+              <button class="btn vk" style="width:100%;">Войти через VK</button>
+              <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--muted);">Нет аккаунта? <a href="#" style="color:var(--orange);font-weight:800;">Регистрация</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD -->
+    <section class="section" id="dashboard">
+      <div class="section-head">
+        <h2>3. Личный кабинет организатора</h2>
+        <span>/dashboard</span>
+      </div>
+      <div class="frame-row wide">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/dashboard</div>
+          </div>
+          <div class="screen">
+            <div class="layout">
+              <aside class="sidebar">
+                <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 14px;font-weight:900;"><span class="logo" style="width:28px;height:28px;font-size:14px;">🐱</span> КотоКвиз</div>
+                <div class="item active">🏠 Дашборд</div>
+                <div class="item">🎯 Мои квизы</div>
+                <div class="item">⚙️ Настройки</div>
+                <div style="margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;">
+                  <div class="avatar sm" style="background:#FDE68A;">🐱</div>
+                  <div style="font-size:12px;font-weight:800;">Демо Организатор</div>
+                </div>
+              </aside>
+              <div class="main">
+                <h3 style="margin:0 0 4px;font-size:26px;font-weight:900;">Привет, Демо Организатор! 👋</h3>
+                <p style="margin:0 0 18px;color:var(--muted);font-size:13px;">Управляй квизами и следи за играми</p>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;">
+                  <div class="stat"><b>6</b><span>Квизов</span></div>
+                  <div class="stat"><b>12</b><span>Игр</span></div>
+                  <div class="stat"><b>48</b><span>Участников</span></div>
+                  <div class="stat"><b>1</b><span>Идут сейчас</span></div>
+                </div>
+                <div class="card" style="margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <div class="badge" style="margin-bottom:6px;">● Идёт сейчас</div>
+                      <b>Всё о котах</b>
+                      <div style="font-size:12px;color:var(--muted);">Код K7M2QX · 4 игрока</div>
+                    </div>
+                    <button class="btn sm">Вернуться →</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <b>Недавние игры</b>
+                  <div style="margin-top:10px;display:grid;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #f5f5f5;"><span>Мировая история</span><span style="color:var(--muted);">3 игрока · вчера</span></div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;"><span>Занимательная наука</span><span style="color:var(--muted);">5 игроков · 2 дня назад</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUIZZES -->
+    <section class="section" id="quizzes">
+      <div class="section-head">
+        <h2>4. Список квизов</h2>
+        <span>/quizzes</span>
+      </div>
+      <div class="frame-row wide">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/quizzes</div>
+          </div>
+          <div class="screen" style="padding:24px;background:#fff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <div>
+                <h3 style="margin:0;font-size:24px;font-weight:900;">Мои квизы</h3>
+                <div style="color:var(--muted);font-size:13px;">Создавай и запускай викторины</div>
+              </div>
+              <button class="btn sm">+ Создать квиз</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <div class="card" style="border:2px solid #ffedd5;">
+                <div class="badge" style="margin-bottom:8px;">Всё о котах</div>
+                <b style="font-size:16px;">Всё о котах</b>
+                <div style="font-size:12px;color:var(--muted);margin:6px 0 12px;">3 вопроса · 20 сек</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn sm" style="flex:1;">▶ Запустить</button>
+                  <button class="btn ghost sm">✎</button>
+                </div>
+              </div>
+              <div class="card" style="border:2px solid #ffedd5;">
+                <div class="badge" style="margin-bottom:8px;">Наука</div>
+                <b style="font-size:16px;">Занимательная наука</b>
+                <div style="font-size:12px;color:var(--muted);margin:6px 0 12px;">4 вопроса · 20 сек</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn sm" style="flex:1;">▶ Запустить</button>
+                  <button class="btn ghost sm">✎</button>
+                </div>
+              </div>
+              <div class="card" style="border:2px solid #ffedd5;">
+                <div class="badge" style="margin-bottom:8px;">История</div>
+                <b style="font-size:16px;">Мировая история</b>
+                <div style="font-size:12px;color:var(--muted);margin:6px 0 12px;">3 вопроса · 20 сек</div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn sm" style="flex:1;">▶ Запустить</button>
+                  <button class="btn ghost sm">✎</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITOR -->
+    <section class="section" id="editor">
+      <div class="section-head">
+        <h2>5. Редактор квиза</h2>
+        <span>/quizzes/{id}/edit</span>
+      </div>
+      <div class="frame-row wide">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/quizzes/1/edit</div>
+          </div>
+          <div class="screen" style="padding:24px;background:#fff;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+              <h3 style="margin:0;font-size:22px;font-weight:900;">Редактор: Всё о котах</h3>
+              <button class="btn sm">Сохранить</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+              <div class="field"><label class="label">Название</label><input class="input" value="Всё о котах" /></div>
+              <div class="field"><label class="label">Категория</label><select class="select"><option>Всё о котах</option></select></div>
+              <div class="field">
+                <label class="label">Время по умолчанию: 20 сек</label>
+                <div class="slider"></div>
+              </div>
+              <div class="field">
+                <label class="label">Баллы: 1000</label>
+                <div class="slider"></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;" class="card">
+                <span style="font-weight:800;font-size:13px;">Скоростные баллы</span>
+                <div class="switch"></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;" class="card">
+                <span style="font-weight:800;font-size:13px;">Перемешивать вопросы</span>
+                <div class="switch" style="background:#d4d4d4;"></div>
+              </div>
+            </div>
+            <div class="tabs">
+              <div class="tab active">Вопрос 1</div>
+              <div class="tab">Вопрос 2</div>
+              <div class="tab">Вопрос 3</div>
+              <div class="tab" style="background:#ffedd5;color:#c2410c;">+ Добавить</div>
+            </div>
+            <div class="card">
+              <div class="field"><label class="label">Текст вопроса</label><input class="input" value="Сколько часов в сутки в среднем спит взрослый кот?" /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="input" style="display:flex;align-items:center;gap:8px;"><input type="radio" /> 4–6 часов</div>
+                <div class="input" style="display:flex;align-items:center;gap:8px;border-color:var(--orange);background:#fff7ed;"><input type="radio" checked /> 12–16 часов ✓</div>
+                <div class="input" style="display:flex;align-items:center;gap:8px;"><input type="radio" /> 20–22 часа</div>
+                <div class="input" style="display:flex;align-items:center;gap:8px;"><input type="radio" /> 8 часов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOST -->
+    <section class="section" id="host">
+      <div class="section-head">
+        <h2>6. Экран организатора (лобби → вопрос → результаты → финиш)</h2>
+        <span>/host/{session}</span>
+      </div>
+      <div class="frame-row">
+        <!-- Lobby -->
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/host — лобби</div>
+          </div>
+          <div class="screen dark">
+            <div class="top-dark">
+              <div><b>Всё о котах</b> · Код <span style="color:#fb923c;font-family:monospace;">K7M2QX</span></div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn dark-ghost sm">Завершить</button>
+                <button class="btn dark-ghost sm">В меню</button>
+              </div>
+            </div>
+            <div style="padding:28px;text-align:center;">
+              <div style="color:#a3a3a3;font-weight:700;margin-bottom:8px;">Подключайтесь по коду</div>
+              <div class="code-huge">K7M2QX</div>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0;">
+                <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;"><div class="avatar sm" style="background:#FDE68A;">🐱</div> Барсик</div>
+                <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;"><div class="avatar sm" style="background:#FBCFE8;">😺</div> Мурка</div>
+                <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;"><div class="avatar sm" style="background:#BFDBFE;">😸</div> Рыжик</div>
+                <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;"><div class="avatar sm" style="background:#BBF7D0;">😻</div> Пушок</div>
+              </div>
+              <button class="btn">Начать игру →</button>
+            </div>
+          </div>
+          <div class="note">Лобби: код комнаты + игроки в реальном времени</div>
+        </div>
+
+        <!-- Question -->
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/host — вопрос</div>
+          </div>
+          <div class="screen dark">
+            <div class="top-dark">
+              <div><b>Всё о котах</b> · вопрос 1/3</div>
+              <div style="color:#fb923c;font-size:28px;font-weight:900;">18</div>
+            </div>
+            <div class="progress"><i></i></div>
+            <div style="padding:24px;">
+              <div style="font-size:24px;font-weight:900;margin-bottom:18px;text-align:center;">Сколько часов в сутки в среднем спит взрослый кот?</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="opt a">A · 4–6 часов</div>
+                <div class="opt b">B · 12–16 часов</div>
+                <div class="opt c">C · 20–22 часа</div>
+                <div class="opt d">D · 8 часов</div>
+              </div>
+              <div style="text-align:center;margin-top:18px;color:#a3a3a3;font-weight:700;">Ответили: 3 / 4</div>
+              <div style="text-align:center;margin-top:12px;"><button class="btn sm">Показать ответы</button></div>
+            </div>
+          </div>
+          <div class="note">Вопрос в реальном времени + таймер</div>
+        </div>
+
+        <!-- Results -->
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/host — результаты</div>
+          </div>
+          <div class="screen dark">
+            <div class="top-dark"><div><b>Результаты вопроса</b></div></div>
+            <div style="padding:20px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
+                <div class="opt a">A · 1</div>
+                <div class="opt b correct">B · 3 ✓</div>
+                <div class="opt c">C · 0</div>
+                <div class="opt d">D · 0</div>
+              </div>
+              <b style="display:block;margin-bottom:10px;">Лидерборд</b>
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">1</span><div class="avatar sm" style="background:#BFDBFE;">😸</div><span style="flex:1;">Рыжик</span><b>920</b></div>
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">2</span><div class="avatar sm" style="background:#FDE68A;">🐱</div><span style="flex:1;">Барсик</span><b>780</b></div>
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">3</span><div class="avatar sm" style="background:#FBCFE8;">😺</div><span style="flex:1;">Мурка</span><b>650</b></div>
+              <div style="text-align:center;margin-top:14px;"><button class="btn sm">Следующий вопрос →</button></div>
+            </div>
+          </div>
+          <div class="note">Распределение ответов + таблица лидеров</div>
+        </div>
+
+        <!-- Finish -->
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/host — финиш</div>
+          </div>
+          <div class="screen dark" style="text-align:center;padding:28px;">
+            <div style="font-size:48px;margin-bottom:8px;">🏆</div>
+            <h3 style="margin:0 0 4px;font-size:28px;font-weight:900;">Победитель!</h3>
+            <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(249,115,22,.2);padding:12px 18px;border-radius:999px;margin:12px 0 20px;">
+              <div class="avatar" style="background:#BFDBFE;">😸</div>
+              <div style="text-align:left;"><b>Рыжик</b><div style="font-size:12px;color:#fb923c;">2450 очков</div></div>
+            </div>
+            <div style="text-align:left;max-width:320px;margin:0 auto;">
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">1</span><div class="avatar sm" style="background:#BFDBFE;">😸</div><span style="flex:1;">Рыжик</span><b>2450</b></div>
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">2</span><div class="avatar sm" style="background:#FDE68A;">🐱</div><span style="flex:1;">Барсик</span><b>2100</b></div>
+              <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">3</span><div class="avatar sm" style="background:#FBCFE8;">😺</div><span style="flex:1;">Мурка</span><b>1800</b></div>
+            </div>
+          </div>
+          <div class="note">Итоговый лидерборд</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. JOIN -->
+    <section class="section" id="join">
+      <div class="section-head">
+        <h2>7. Подключение к игре</h2>
+        <span>/join</span>
+      </div>
+      <div class="frame-row">
+        <div class="frame mobile">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/join</div>
+          </div>
+          <div class="screen paw" style="display:grid;place-items:center;padding:24px;">
+            <div class="card" style="width:100%;max-width:360px;">
+              <div style="text-align:center;margin-bottom:16px;">
+                <div class="logo" style="margin:0 auto 8px;">🐱</div>
+                <b style="font-size:20px;">Присоединиться</b>
+                <div style="color:var(--muted);font-size:13px;">Введи код комнаты от организатора</div>
+              </div>
+              <div class="field">
+                <label class="label">Код комнаты</label>
+                <input class="input" style="text-align:center;font-size:28px;font-weight:900;letter-spacing:.25em;" value="K7M2QX" />
+              </div>
+              <div class="field">
+                <label class="label">Никнейм</label>
+                <input class="input" value="Барсик" />
+              </div>
+              <div class="field">
+                <label class="label">Аватар</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <div class="avatar" style="background:#FDE68A;outline:3px solid var(--orange);outline-offset:2px;">🐱</div>
+                  <div class="avatar" style="background:#FBCFE8;opacity:.6;">😺</div>
+                  <div class="avatar" style="background:#BFDBFE;opacity:.6;">😸</div>
+                  <div class="avatar" style="background:#BBF7D0;opacity:.6;">😻</div>
+                  <div class="avatar" style="background:#DDD6FE;opacity:.6;">🐈</div>
+                  <div class="avatar" style="background:#FED7AA;opacity:.6;">🐈‍⬛</div>
+                </div>
+              </div>
+              <button class="btn" style="width:100%;">Присоединиться →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PLAY -->
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>8. Экран участника</h2>
+        <span>/play/{session}</span>
+      </div>
+      <div class="frame-row">
+        <div class="frame mobile">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/play — ожидание</div>
+          </div>
+          <div class="screen dark" style="display:grid;place-items:center;padding:24px;text-align:center;">
+            <div>
+              <div class="avatar lg" style="background:#FDE68A;margin:0 auto 12px;">🐱</div>
+              <b style="font-size:22px;">Барсик</b>
+              <div style="color:#a3a3a3;margin:8px 0 16px;">Ждём, пока организатор начнёт игру…</div>
+              <div class="badge">Код K7M2QX</div>
+            </div>
+          </div>
+        </div>
+        <div class="frame mobile">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/play — вопрос</div>
+          </div>
+          <div class="screen dark">
+            <div class="top-dark">
+              <div style="display:flex;align-items:center;gap:8px;"><div class="avatar sm" style="background:#FDE68A;">🐱</div> Барсик</div>
+              <div style="color:#fb923c;font-size:24px;font-weight:900;">18</div>
+              <button class="btn dark-ghost sm">В меню</button>
+            </div>
+            <div style="padding:20px;">
+              <div style="font-weight:900;font-size:18px;margin-bottom:16px;text-align:center;">Сколько часов в сутки спит кот?</div>
+              <div style="display:grid;gap:10px;">
+                <div class="opt a">A · 4–6 часов</div>
+                <div class="opt b" style="outline:3px solid white;">B · 12–16 часов</div>
+                <div class="opt c">C · 20–22 часа</div>
+                <div class="opt d">D · 8 часов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame mobile">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/play — после ответа</div>
+          </div>
+          <div class="screen dark" style="display:grid;place-items:center;padding:24px;text-align:center;">
+            <div>
+              <div style="font-size:56px;margin-bottom:8px;">✅</div>
+              <b style="font-size:22px;">Ответ принят!</b>
+              <div style="color:#a3a3a3;margin-top:8px;">Ждём результаты от организатора…</div>
+            </div>
+          </div>
+        </div>
+        <div class="frame mobile">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/play — лидерборд</div>
+          </div>
+          <div class="screen dark" style="padding:20px;">
+            <div style="text-align:center;margin-bottom:16px;">
+              <div style="font-size:40px;">🏆</div>
+              <b style="font-size:20px;">Игра окончена!</b>
+            </div>
+            <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">1</span><div class="avatar sm" style="background:#BFDBFE;">😸</div><span style="flex:1;">Рыжик</span><b>2450</b></div>
+            <div class="lb-row me"><span style="color:#fb923c;font-weight:900;width:24px;">2</span><div class="avatar sm" style="background:#FDE68A;">🐱</div><span style="flex:1;">Барсик (ты)</span><b>2100</b></div>
+            <div class="lb-row"><span style="color:#fb923c;font-weight:900;width:24px;">3</span><div class="avatar sm" style="background:#FBCFE8;">😺</div><span style="flex:1;">Мурка</span><b>1800</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SETTINGS -->
+    <section class="section" id="settings">
+      <div class="section-head">
+        <h2>9. Настройки профиля</h2>
+        <span>/settings/profile</span>
+      </div>
+      <div class="frame-row">
+        <div class="frame">
+          <div class="frame-chrome">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="frame-url">/settings/profile</div>
+          </div>
+          <div class="screen" style="padding:28px;background:#fff;">
+            <h3 style="margin:0 0 16px;font-size:22px;font-weight:900;">Профиль</h3>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px;">
+              <div class="avatar lg" style="background:#FDE68A;">🐱</div>
+              <div>
+                <b>Демо Организатор</b>
+                <div style="color:var(--muted);font-size:13px;">organizer@example.com</div>
+              </div>
+            </div>
+            <div class="field"><label class="label">Имя</label><input class="input" value="Демо Организатор" /></div>
+            <div class="field"><label class="label">Email</label><input class="input" value="organizer@example.com" /></div>
+            <div class="field">
+              <label class="label">Аватар</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="avatar" style="background:#FDE68A;outline:3px solid var(--orange);outline-offset:2px;">🐱</div>
+                <div class="avatar" style="background:#FBCFE8;">😺</div>
+                <div class="avatar" style="background:#BFDBFE;">😸</div>
+                <div class="avatar" style="background:#BBF7D0;">😻</div>
+                <div class="avatar" style="background:#DDD6FE;">🐈</div>
+                <div class="avatar" style="background:#FED7AA;">🐈‍⬛</div>
+                <div class="avatar" style="background:#A7F3D0;">😼</div>
+                <div class="avatar" style="background:#FECACA;">🙀</div>
+              </div>
+            </div>
+            <button class="btn sm">Сохранить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-doc" style="margin-top:48px;">
+      <h1 style="font-size:22px;">Как использовать для сдачи</h1>
+      <p style="margin-top:8px;">
+        1. Открой этот файл в браузере.<br>
+        2. Сделай скриншоты нужных фреймов (или всей страницы).<br>
+        3. Перенеси PNG в Figma / FigJam / Miro, соедини стрелками по флоу сверху.<br>
+        4. Share → Anyone with the link → can view → вставь ссылку в пояснительную записку.
+      </p>
+      <p style="margin-top:12px;font-size:13px;">
+        Файл: <code>docs/mockup/index.html</code> · открыть:
+        <code>file:///…/docs/mockup/index.html</code>
+        или через Sail: <code>http://localhost:8090</code> (если раздашь статикой).
+      </p>
+    </section>
+  </div>
+</body>
+</html>

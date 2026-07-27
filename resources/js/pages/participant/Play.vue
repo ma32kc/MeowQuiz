@@ -160,24 +160,24 @@ const catTitle = (rank?: number) => (!rank ? '' : rank === 1 ? '👑 Кот-бо
     <Head title="Игра" />
 
     <div class="flex min-h-screen flex-col bg-gradient-to-b from-orange-50 to-amber-100 dark:from-neutral-900 dark:to-neutral-950">
-        <header class="flex items-center justify-between border-b bg-white/70 p-3 backdrop-blur dark:bg-neutral-900/70">
-            <div class="flex items-center gap-2">
-                <CatAvatar :avatar="me.avatar" :size="32" />
-                <div class="leading-tight">
-                    <span class="block font-semibold">{{ me.nickname }}</span>
+        <header class="flex items-center justify-between gap-2 border-b bg-white/70 p-3 backdrop-blur dark:bg-neutral-900/70">
+            <div class="flex min-w-0 items-center gap-2">
+                <CatAvatar :avatar="me.avatar" :size="32" class="shrink-0" />
+                <div class="min-w-0 leading-tight">
+                    <span class="block truncate font-semibold">{{ me.nickname }}</span>
                     <span class="block text-xs text-muted-foreground">Комната {{ session.code }}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <div class="rounded-lg bg-orange-100 px-3 py-1.5 text-sm font-bold text-orange-700 dark:bg-orange-900/30 dark:text-orange-300">
-                    Счёт: {{ myScore }}
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+                <div class="whitespace-nowrap rounded-lg bg-orange-100 px-2.5 py-1.5 text-sm font-bold text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 sm:px-3">
+                    <span class="hidden sm:inline">Счёт: </span>{{ myScore }}
                 </div>
                 <button
                     @click="leave"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950/40"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950/40 sm:px-3"
                     title="Выйти в меню"
                 >
-                    <LogOut class="h-4 w-4" /> В меню
+                    <LogOut class="h-4 w-4" /> <span class="hidden sm:inline">В меню</span>
                 </button>
             </div>
         </header>

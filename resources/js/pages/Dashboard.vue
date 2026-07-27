@@ -48,7 +48,7 @@ const launch = (id: number) => router.post(route('host.store', id));
             <template v-if="role === 'organizer'">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 class="animate-fade-up font-display text-3xl font-bold">🎬 Привет, {{ userName }}!</h1>
+                        <h1 class="animate-fade-up font-display text-2xl font-bold sm:text-3xl">🎬 Привет, {{ userName }}!</h1>
                         <p class="text-sm text-muted-foreground">Кабинет организатора — создавайте и запускайте квизы</p>
                     </div>
                     <Link :href="route('quizzes.create')" class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:opacity-90">
@@ -136,8 +136,8 @@ const launch = (id: number) => router.post(route('host.store', id));
 
                 <div>
                     <h2 class="mb-2 text-lg font-semibold">Недавние игры</h2>
-                    <div v-if="recentSessions && recentSessions.length" class="overflow-hidden rounded-2xl border-2 border-orange-100 bg-white/80 backdrop-blur dark:border-white/5 dark:bg-white/5">
-                        <table class="w-full text-sm">
+                    <div v-if="recentSessions && recentSessions.length" class="overflow-x-auto rounded-2xl border-2 border-orange-100 bg-white/80 backdrop-blur dark:border-white/5 dark:bg-white/5">
+                        <table class="w-full min-w-[32rem] text-sm">
                             <thead class="bg-muted/50 text-left text-muted-foreground">
                                 <tr>
                                     <th class="p-3">Квиз</th>
@@ -169,7 +169,7 @@ const launch = (id: number) => router.post(route('host.store', id));
             <template v-else>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 class="animate-fade-up font-display text-3xl font-bold">🐱 Привет, {{ userName }}!</h1>
+                        <h1 class="animate-fade-up font-display text-2xl font-bold sm:text-3xl">🐱 Привет, {{ userName }}!</h1>
                         <p class="text-sm text-muted-foreground">Кабинет участника — присоединяйтесь к квизам по коду</p>
                     </div>
                     <Link :href="route('join')" class="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-orange-600">
@@ -203,8 +203,8 @@ const launch = (id: number) => router.post(route('host.store', id));
 
                 <div>
                     <h2 class="mb-2 text-lg font-semibold">История участия</h2>
-                    <div v-if="history && history.length" class="overflow-hidden rounded-2xl border-2 border-orange-100 bg-white/80 backdrop-blur dark:border-white/5 dark:bg-white/5">
-                        <table class="w-full text-sm">
+                    <div v-if="history && history.length" class="overflow-x-auto rounded-2xl border-2 border-orange-100 bg-white/80 backdrop-blur dark:border-white/5 dark:bg-white/5">
+                        <table class="w-full min-w-[22rem] text-sm">
                             <thead class="bg-muted/50 text-left text-muted-foreground">
                                 <tr>
                                     <th class="p-3">Квиз</th>

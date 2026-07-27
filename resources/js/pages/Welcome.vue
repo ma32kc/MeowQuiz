@@ -127,23 +127,23 @@ const optionState = (index: number) => {
         <div class="pointer-events-none absolute -right-20 top-40 h-96 w-96 rounded-full bg-rose-400/25 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-amber-300/30 blur-3xl"></div>
 
-        <header class="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-            <div class="font-display flex items-center gap-2 text-2xl font-bold">
-                <span class="text-3xl">🐱</span> MeowQuiz
+        <header class="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-5 sm:px-6 sm:py-6">
+            <div class="font-display flex items-center gap-2 text-xl font-bold sm:text-2xl">
+                <span class="text-2xl sm:text-3xl">🐱</span> MeowQuiz
             </div>
             <nav class="flex items-center gap-2 text-sm">
-                <Link v-if="!user" :href="route('login')" class="rounded-full px-5 py-2.5 font-semibold hover:bg-white/60 dark:hover:bg-white/10">Войти</Link>
+                <Link v-if="!user" :href="route('login')" class="rounded-full px-4 py-2.5 font-semibold hover:bg-white/60 dark:hover:bg-white/10 sm:px-5">Войти</Link>
                 <Link
                     v-if="!user"
                     :href="route('register')"
-                    class="rounded-full bg-neutral-900 px-5 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-neutral-900"
+                    class="rounded-full bg-neutral-900 px-4 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-neutral-900 sm:px-5"
                 >
                     Регистрация
                 </Link>
                 <Link
                     v-else
                     :href="route('dashboard')"
-                    class="rounded-full bg-neutral-900 px-5 py-2.5 font-semibold text-white dark:bg-white dark:text-neutral-900"
+                    class="rounded-full bg-neutral-900 px-4 py-2.5 font-semibold text-white dark:bg-white dark:text-neutral-900 sm:px-5"
                 >
                     Личный кабинет
                 </Link>
@@ -156,7 +156,7 @@ const optionState = (index: number) => {
                 <span class="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold text-orange-600 shadow-sm dark:bg-white/10 dark:text-orange-300">
                     🐾 Квизы в реальном времени
                 </span>
-                <h1 class="animate-fade-up delay-75 font-display mt-5 text-5xl font-bold leading-[1.05] sm:text-6xl xl:text-7xl">
+                <h1 class="animate-fade-up delay-75 font-display mt-5 text-4xl font-bold leading-[1.05] sm:text-6xl xl:text-7xl">
                     Играй, соревнуйся<br />
                     и стань <span class="text-orange-500">Котом-боссом</span>
                 </h1>
@@ -336,7 +336,7 @@ const optionState = (index: number) => {
                 >
                     🎬 Создать свой квиз
                 </Link>
-            </div>
+                </div>
         </section>
 
         <footer class="relative z-10 p-6 text-center text-sm text-neutral-500">MeowQuiz · мяу-квизы для всех 🐾</footer>

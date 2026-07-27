@@ -35,8 +35,8 @@ const destroy = (quiz: QuizItem) => {
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex flex-col gap-4 p-4">
-            <div class="flex items-center justify-between">
-                <h1 class="animate-fade-up font-display text-3xl font-bold">🐱 Мои квизы</h1>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h1 class="animate-fade-up font-display text-2xl font-bold sm:text-3xl">🐱 Мои квизы</h1>
                 <Link
                     :href="route('quizzes.create')"
                     class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:opacity-90"
